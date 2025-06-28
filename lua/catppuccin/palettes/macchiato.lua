@@ -13,6 +13,9 @@ return {
 	sapphire = "#7dc4e4",
 	blue = "#8aadf4",
 	lavender = "#b7bdf8",
+
+	-- Shades
+
 	text = "#cad3f5",
 	subtext1 = "#b8c0e0",
 	subtext0 = "#a5adcb",
@@ -27,6 +30,10 @@ return {
 	crust = "#181926",
 
 	-- Basic Concepts
+
 	func = "blue",
 	comment = "overlay2",
+	constant = "peach",
+	str = "green",
+	character = "teal",
 }
