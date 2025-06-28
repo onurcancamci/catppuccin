@@ -1,4 +1,4 @@
-return {
+local colors = {
 	rosewater = "#f4dbd6",
 	flamingo = "#f0c6c6",
 	pink = "#f5bde6",
@@ -29,11 +29,72 @@ return {
 	mantle = "#1e2030",
 	crust = "#181926",
 
-	-- Basic Concepts
+	-- Syntax
 
 	func = "blue",
+
+	-- Keywords
+	keyword = "mauve", -- statement conditional repeat keyword exception
+
+	-- variable
+	identifier = "flamingo",
+	parameter = "maroon",
+
+	-- special
+	tag = "lavander",
+	builtin = "peach",
+
+	-- Helper Text
 	comment = "overlay2",
-	constant = "peach",
+	label = "subtext0",
+	todo = "flamingo",
+
+	-- Primitive Values
+	primitive = "peach",
+
+	special = "pink",
 	str = "green",
 	character = "teal",
+	number = "primitive",
+	boolean = "primitive",
+	constant = "primitive",
+
+	-- Class Struct
+	type = "yellow", -- int long char etc
+	modifiers = "yellow", -- static volatile etc
+	structure = "yellow", -- struct union enum
+	module = "lavender",
+
+	-- Symbols
+	operator = "sky",
+
+	-- Opts
+	accent = "blue",
+	accent2 = "mauve", -- maroon in my colors
+	accent3 = "rosewater",
+
+	error = "red",
+	warning = "yellow",
+	success = "green",
+	info = "blue",
+	unknown = "pink",
+
+	-- Vcs
+	-- diffAdded = "success",
+	-- diffRemoved = "error",
+	-- diffChanged = "accent",
+	-- diffOldFile = "warning",
+	-- diffNewFile = "unknown",
+	-- diffFile = "accent",
+
+	-- Cursor Related
+	-- TODO: burda aslinda accent color gibi bir mekanikle ayarla
 }
+
+local my_colors = {
+	primitive = "special",
+	constant = "lavender",
+	unknown = "pink",
+}
+
+return colors
