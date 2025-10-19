@@ -6,38 +6,38 @@ return function(flavour)
 	local transparent_bg = O.transparent_background and "NONE" or C.mantle
 
 	catppuccin.normal = {
-		a = { bg = C.blue, fg = C.mantle, gui = "bold" },
-		b = { bg = C.surface0, fg = C.blue },
+		a = { bg = C.normal, fg = C.mantle, gui = "bold" },
+		b = { bg = C.surface0, fg = C.normal },
 		c = { bg = transparent_bg, fg = C.text },
 	}
 
 	catppuccin.insert = {
-		a = { bg = C.green, fg = C.base, gui = "bold" },
-		b = { bg = C.surface0, fg = C.green },
+		a = { bg = C.insert, fg = C.base, gui = "bold" },
+		b = { bg = C.surface0, fg = C.insert },
 	}
 
 	catppuccin.terminal = {
-		a = { bg = C.green, fg = C.base, gui = "bold" },
-		b = { bg = C.surface0, fg = C.green },
+		a = { bg = C.terminal, fg = C.base, gui = "bold" },
+		b = { bg = C.surface0, fg = C.terminal },
 	}
 
 	catppuccin.command = {
-		a = { bg = C.peach, fg = C.base, gui = "bold" },
-		b = { bg = C.surface0, fg = C.peach },
+		a = { bg = C.command, fg = C.base, gui = "bold" },
+		b = { bg = C.surface0, fg = C.command },
 	}
 
 	catppuccin.visual = {
-		a = { bg = C.mauve, fg = C.base, gui = "bold" },
-		b = { bg = C.surface0, fg = C.mauve },
+		a = { bg = C.visual, fg = C.base, gui = "bold" },
+		b = { bg = C.surface0, fg = C.visual },
 	}
 
 	catppuccin.replace = {
-		a = { bg = C.red, fg = C.base, gui = "bold" },
-		b = { bg = C.surface0, fg = C.red },
+		a = { bg = C.replace, fg = C.base, gui = "bold" },
+		b = { bg = C.surface0, fg = C.replace },
 	}
 
 	catppuccin.inactive = {
-		a = { bg = transparent_bg, fg = C.blue },
+		a = { bg = transparent_bg, fg = C.normal },
 		b = { bg = transparent_bg, fg = C.surface1, gui = "bold" },
 		c = { bg = transparent_bg, fg = C.overlay0 },
 	}

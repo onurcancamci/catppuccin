@@ -23,78 +23,23 @@ local colors = {
 	overlay1 = "#8087a2",
 	overlay0 = "#6e738d",
 	surface2 = "#5b6078",
-	surface1 = "#494d64",
-	surface0 = "#363a4f",
-	base = "#24273a",
-	mantle = "#1e2030",
-	crust = "#181926",
-
-	-- Syntax
-
-	func = "blue",
-
-	-- Keywords
-	keyword = "mauve", -- statement conditional repeat keyword exception
-
-	-- variable
-	identifier = "flamingo",
-	parameter = "maroon",
-
-	-- special
-	tag = "lavander",
-	builtin = "peach",
-
-	-- Helper Text
-	comment = "overlay2",
-	label = "subtext0",
-	todo = "flamingo",
-
-	-- Primitive Values
-	primitive = "peach",
-
-	special = "pink",
-	str = "green",
-	character = "teal",
-	number = "primitive",
-	boolean = "primitive",
-	constant = "primitive",
-
-	-- Class Struct
-	type = "yellow", -- int long char etc
-	modifiers = "yellow", -- static volatile etc
-	structure = "yellow", -- struct union enum
-	module = "lavender",
-
-	-- Symbols
-	operator = "sky",
-
-	-- Opts
-	accent = "blue",
-	accent2 = "mauve", -- maroon in my colors
-	accent3 = "rosewater",
-
-	error = "red",
-	warning = "yellow",
-	success = "green",
-	info = "blue",
-	unknown = "pink",
-
-	-- Vcs
-	-- diffAdded = "success",
-	-- diffRemoved = "error",
-	-- diffChanged = "accent",
-	-- diffOldFile = "warning",
-	-- diffNewFile = "unknown",
-	-- diffFile = "accent",
-
-	-- Cursor Related
-	-- TODO: burda aslinda accent color gibi bir mekanikle ayarla
+	surface1 = "#494d64", -- 4 and up
+	surface0 = "#363a4f", -- 3
+	base = "#24273a", -- 0
+	mantle = "#1e2030", -- 1
+	crust = "#181926", -- 2
 }
 
-local my_colors = {
-	primitive = "special",
-	constant = "lavender",
-	unknown = "pink",
+local d = require "catppuccin.utils.derived_colors"
+
+for key, value in pairs(d.derived) do
+	colors[key] = value
+end
+
+local C = colors
+local my_hl_groups = {
+	qfFileName = { fg = C.blue },
+	qfLineNr = { fg = C.yellow },
 }
 
 return colors

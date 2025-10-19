@@ -52,24 +52,24 @@ function M.get()
 		MiniFilesTitle = { link = "FloatTitle" },
 		MiniFilesTitleFocused = { fg = C.subtext0, style = { "bold" } },
 
-		MiniHipatternsFixme = { fg = C.base, bg = C.red, style = { "bold" } },
-		MiniHipatternsHack = { fg = C.base, bg = C.yellow, style = { "bold" } },
-		MiniHipatternsNote = { fg = C.base, bg = C.sky, style = { "bold" } },
-		MiniHipatternsTodo = { fg = C.base, bg = C.teal, style = { "bold" } },
+		MiniHipatternsFixme = { fg = C.base, bg = C.error, style = { "bold" } },
+		MiniHipatternsHack = { fg = C.base, bg = C.warning, style = { "bold" } },
+		MiniHipatternsNote = { fg = C.base, bg = C.info, style = { "bold" } },
+		MiniHipatternsTodo = { fg = C.base, bg = C.hint, style = { "bold" } },
 
-		MiniIconsAzure = { fg = C.sapphire },
+		MiniIconsAzure = { fg = C.azure },
 		MiniIconsBlue = { fg = C.blue },
-		MiniIconsCyan = { fg = C.teal },
+		MiniIconsCyan = { fg = C.cyan },
 		MiniIconsGreen = { fg = C.green },
 		MiniIconsGrey = { fg = C.text },
-		MiniIconsOrange = { fg = C.peach },
-		MiniIconsPurple = { fg = C.mauve },
+		MiniIconsOrange = { fg = C.orange },
+		MiniIconsPurple = { fg = C.purple },
 		MiniIconsRed = { fg = C.red },
 		MiniIconsYellow = { fg = C.yellow },
 
 		MiniIndentscopeSymbol = { fg = C[indentscope_color] or C.overlay2 },
 
-		MiniJump = { fg = C.overlay2, bg = C.pink },
+		MiniJump = { fg = C.overlay2, bg = C.special },
 
 		MiniJump2dDim = { fg = C.overlay0 },
 		MiniJump2dSpot = { bg = C.base, fg = C.peach, style = { "bold", "underline" } },

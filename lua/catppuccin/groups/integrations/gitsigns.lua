@@ -7,36 +7,36 @@ function M.get()
 
 	if transparent then
 		return {
-			GitSignsAdd = { fg = C.green }, -- diff mode: Added line |diff.txt|
-			GitSignsChange = { fg = C.yellow }, -- diff mode: Changed line |diff.txt|
-			GitSignsDelete = { fg = C.red }, -- diff mode: Deleted line |diff.txt|
+			GitSignsAdd = { fg = C.success }, -- diff mode: Added line |diff.txt|
+			GitSignsChange = { fg = C.warning }, -- diff mode: Changed line |diff.txt|
+			GitSignsDelete = { fg = C.error }, -- diff mode: Deleted line |diff.txt|
 
 			GitSignsCurrentLineBlame = { fg = C.surface1 },
 
-			GitSignsAddPreview = { fg = C.green, bg = C.none },
-			GitSignsDeletePreview = { fg = C.red, bg = C.none },
+			GitSignsAddPreview = { fg = C.success, bg = C.none },
+			GitSignsDeletePreview = { fg = C.error, bg = C.none },
 
 			-- for word diff in previews
-			GitSignsAddInline = { fg = C.base, bg = C.green, style = { "bold" } },
-			GitSignsDeleteInline = { fg = C.base, bg = C.red, style = { "bold" } },
-			GitSignsChangeInline = { fg = C.base, bg = C.blue, style = { "bold" } },
+			GitSignsAddInline = { fg = C.base, bg = C.success, style = { "bold" } },
+			GitSignsDeleteInline = { fg = C.base, bg = C.error, style = { "bold" } },
+			GitSignsChangeInline = { fg = C.base, bg = C.info, style = { "bold" } },
 
-			GitSignsDeleteVirtLn = { bg = C.none, fg = C.red },
+			GitSignsDeleteVirtLn = { bg = C.none, fg = C.error },
 		}
 	else
 		return {
-			GitSignsAdd = { fg = C.green }, -- diff mode: Added line |diff.txt|
-			GitSignsChange = { fg = C.yellow }, -- diff mode: Changed line |diff.txt|
-			GitSignsDelete = { fg = C.red }, -- diff mode: Deleted line |diff.txt|
+			GitSignsAdd = { fg = C.success }, -- diff mode: Added line |diff.txt|
+			GitSignsChange = { fg = C.warning }, -- diff mode: Changed line |diff.txt|
+			GitSignsDelete = { fg = C.error }, -- diff mode: Deleted line |diff.txt|
 
 			GitSignsCurrentLineBlame = { fg = C.surface1 },
 
 			GitSignsAddPreview = { link = "DiffAdd" },
 			GitSignsDeletePreview = { link = "DiffDelete" },
 
-			GitSignsAddInline = { bg = U.darken(C.green, 0.36, C.base) },
-			GitSignsChangeInline = { bg = U.darken(C.blue, 0.14, C.base) },
-			GitSignsDeleteInline = { bg = U.darken(C.red, 0.36, C.base) },
+			GitSignsAddInline = { bg = U.darken(C.success, 0.36, C.base) },
+			GitSignsChangeInline = { bg = U.darken(C.info, 0.14, C.base) },
+			GitSignsDeleteInline = { bg = U.darken(C.error, 0.36, C.base) },
 		}
 	end
 end

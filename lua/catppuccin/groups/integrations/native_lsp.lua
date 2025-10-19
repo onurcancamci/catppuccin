@@ -5,11 +5,11 @@ function M.get()
 	local underlines = O.integrations.native_lsp.underlines
 	local inlay_hints = O.integrations.native_lsp.inlay_hints
 
-	local error = C.red
-	local warning = C.yellow
-	local info = C.sky
-	local hint = C.teal
-	local ok = C.green
+	local error = C.error -- red
+	local warning = C.warning -- yellow
+	local info = C.info -- sky
+	local hint = C.hint -- teal
+	local ok = C.success -- green
 	local darkening_percentage = 0.095
 
 	return {

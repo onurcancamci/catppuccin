@@ -1,4 +1,4 @@
-return {
+local colors = {
 	rosewater = "#dc8a78",
 	flamingo = "#dd7878",
 	pink = "#ea76cb",
@@ -26,3 +26,10 @@ return {
 	mantle = "#e6e9ef",
 	crust = "#dce0e8",
 }
+local d = require "catppuccin.utils.derived_colors"
+
+for key, value in pairs(d.derived) do
+	colors[key] = value
+end
+
+return colors

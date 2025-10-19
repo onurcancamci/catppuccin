@@ -47,13 +47,15 @@ function M.get()
 	return {
 		-- TelescopeNormal = { link = "NormalFloat" }, -- Respect telescope's default float bg
 		TelescopeBorder = { link = "FloatBorder" },
-		TelescopeSelectionCaret = { fg = C.flamingo },
+		TelescopeSelectionCaret = { fg = C.accent2 },
 		TelescopeSelection = {
-			fg = O.transparent_background and C.flamingo or C.text,
+			fg = O.transparent_background and C.accent2 or C.text,
 			bg = O.transparent_background and C.none or C.surface0,
-			style = { "bold" },
+			-- style = { "bold" },
 		},
-		TelescopeMatching = { fg = C.blue },
+		TelescopeMatching = { fg = C.accent },
+		TelescopePromptBorder = { fg = C.accent2 },
+		TelescopePromptTitle = { fg = C.accent2 },
 	}
 end
 

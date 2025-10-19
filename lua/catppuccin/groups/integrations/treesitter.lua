@@ -15,26 +15,26 @@ If you want to stay on nvim 0.7, either disable the integration or pin catppucci
 	local colors = { -- Reference: https://github.com/nvim-treesitter/nvim-treesitter/blob/master/CONTRIBUTING.md
 		-- Identifiers
 		["@variable"] = { fg = C.text, style = O.styles.variables or {} }, -- Any variable name that does not have another highlight.
-		["@variable.builtin"] = { fg = C.red, style = O.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.
-		["@variable.parameter"] = { fg = C.maroon, style = O.styles.variables or {} }, -- For parameters of a function.
-		["@variable.member"] = { fg = C.lavender }, -- For fields.
+		["@variable.builtin"] = { fg = C.builtin_variable, style = O.styles.properties or {} }, -- Variable names that are defined by the languages, like this or self.
+		["@variable.parameter"] = { fg = C.parameter, style = O.styles.variables or {} }, -- For parameters of a function.
+		["@variable.member"] = { fg = C.member }, -- For fields.
 
 		["@constant"] = { link = "Constant" }, -- For constants
-		["@constant.builtin"] = { fg = C.peach, style = O.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
+		["@constant.builtin"] = { fg = C.builtin, style = O.styles.keywords or {} }, -- For constant that are built in the language: nil in Lua.
 		["@constant.macro"] = { link = "Macro" }, -- For constants that are defined by macros: NULL in C.
 
-		["@module"] = { fg = C.lavender, style = O.styles.miscs or { "italic" } }, -- For identifiers referring to modules and namespaces.
+		["@module"] = { fg = C.module, style = O.styles.miscs or { "italic" } }, -- For identifiers referring to modules and namespaces.
 		["@label"] = { link = "Label" }, -- For labels: label: in C and :label: in Lua.
 
 		-- Literals
 		["@string"] = { link = "String" }, -- For strings.
-		["@string.documentation"] = { fg = C.teal, style = O.styles.strings or {} }, -- For strings documenting code (e.g. Python docstrings).
-		["@string.regexp"] = { fg = C.peach, style = O.styles.strings or {} }, -- For regexes.
-		["@string.escape"] = { fg = C.pink, style = O.styles.strings or {} }, -- For escape characters within a string.
+		["@string.documentation"] = { fg = C.doc_string, style = O.styles.strings or {} }, -- For strings documenting code (e.g. Python docstrings).
+		["@string.regexp"] = { fg = C.regexp, style = O.styles.strings or {} }, -- For regexes.
+		["@string.escape"] = { fg = C.special, style = O.styles.strings or {} }, -- For escape characters within a string.
 		["@string.special"] = { link = "Special" }, -- other special strings (e.g. dates)
 		["@string.special.path"] = { link = "Special" }, -- filenames
-		["@string.special.symbol"] = { fg = C.flamingo }, -- symbols or atoms
-		["@string.special.url"] = { fg = C.rosewater, style = { "italic", "underline" } }, -- urls, links and emails
+		["@string.special.symbol"] = { fg = C.symbol }, -- symbols or atoms
+		["@string.special.url"] = { fg = C.url, style = { "italic", "underline" } }, -- urls, links and emails
 
 		["@character"] = { link = "Character" }, -- character literals
 		["@character.special"] = { link = "SpecialChar" }, -- special characters (e.g. wildcards)
@@ -45,22 +45,22 @@ If you want to stay on nvim 0.7, either disable the integration or pin catppucci
 
 		-- Types
 		["@type"] = { link = "Type" }, -- For types.
-		["@type.builtin"] = { fg = C.yellow, style = O.styles.properties or { "italic" } }, -- For builtin types.
+		["@type.builtin"] = { fg = C.builtin_type, style = O.styles.properties or { "italic" } }, -- For builtin types.
 		["@type.definition"] = { link = "Type" }, -- type definitions (e.g. `typedef` in C)
 
 		["@attribute"] = { link = "Constant" }, -- attribute annotations (e.g. Python decorators)
-		["@property"] = { fg = C.lavender, style = O.styles.properties or {} }, -- Same as TSField.
+		["@property"] = { fg = C.property, style = O.styles.properties or {} }, -- Same as TSField.
 
 		-- Functions
 		["@function"] = { link = "Function" }, -- For function (calls and definitions).
-		["@function.builtin"] = { fg = C.peach, style = O.styles.functions or {} }, -- For builtin functions: table.insert in Lua.
+		["@function.builtin"] = { fg = C.builtin_func, style = O.styles.functions or {} }, -- For builtin functions: table.insert in Lua.
 		["@function.call"] = { link = "Function" }, -- function calls
-		["@function.macro"] = { fg = C.teal, style = O.styles.functions or {} }, -- For macro defined functions (calls and definitions): each macro_rules in Rust.
+		["@function.macro"] = { fg = C.macro_func, style = O.styles.functions or {} }, -- For macro defined functions (calls and definitions): each macro_rules in Rust.
 
 		["@function.method"] = { link = "Function" }, -- For method definitions.
 		["@function.method.call"] = { link = "Function" }, -- For method calls.
 
-		["@constructor"] = { fg = C.sapphire }, -- For constructor calls and definitions: = { } in Lua, and Java constructors.
+		["@constructor"] = { fg = C.constructor }, -- For constructor calls and definitions: = { } in Lua, and Java constructors.
 		["@operator"] = { link = "Operator" }, -- For any operator: +, but also -> and * in C.
 
 		-- Keywords
@@ -68,11 +68,11 @@ If you want to stay on nvim 0.7, either disable the integration or pin catppucci
 		["@keyword.modifier"] = { link = "Keyword" }, -- For keywords modifying other constructs (e.g. `const`, `static`, `public`)
 		["@keyword.type"] = { link = "Keyword" }, -- For keywords describing composite types (e.g. `struct`, `enum`)
 		["@keyword.coroutine"] = { link = "Keyword" }, -- For keywords related to coroutines (e.g. `go` in Go, `async/await` in Python)
-		["@keyword.function"] = { fg = C.mauve, style = O.styles.keywords or {} }, -- For keywords used to define a function.
+		["@keyword.function"] = { fg = C.keyword, style = O.styles.keywords or {} }, -- For keywords used to define a function.
 		["@keyword.operator"] = { link = "Operator" }, -- For new keyword operator
 		["@keyword.import"] = { link = "Include" }, -- For includes: #include in C, use or extern crate in Rust, or require in Lua.
 		["@keyword.repeat"] = { link = "Repeat" }, -- For keywords related to loops.
-		["@keyword.return"] = { fg = C.mauve, style = O.styles.keywords or {} },
+		["@keyword.return"] = { fg = C.keyword, style = O.styles.keywords or {} },
 		["@keyword.debug"] = { link = "Exception" }, -- For keywords related to debugging
 		["@keyword.exception"] = { link = "Exception" }, -- For exception related keywords.
 
@@ -82,7 +82,7 @@ If you want to stay on nvim 0.7, either disable the integration or pin catppucci
 		["@keyword.directive"] = { link = "PreProc" }, -- various preprocessor directives & shebangs
 		["@keyword.directive.define"] = { link = "Define" }, -- preprocessor definition directives
 		-- JS & derivative
-		["@keyword.export"] = { fg = C.sky, style = O.styles.keywords },
+		["@keyword.export"] = { fg = C.export, style = O.styles.keywords },
 
 		-- Punctuation
 		["@punctuation.delimiter"] = { link = "Delimiter" }, -- For delimiters (e.g. `;` / `.` / `,`).
@@ -93,34 +93,34 @@ If you want to stay on nvim 0.7, either disable the integration or pin catppucci
 		["@comment"] = { link = "Comment" },
 		["@comment.documentation"] = { link = "Comment" }, -- For comments documenting code
 
-		["@comment.error"] = { fg = C.base, bg = C.red },
-		["@comment.warning"] = { fg = C.base, bg = C.yellow },
-		["@comment.hint"] = { fg = C.base, bg = C.blue },
-		["@comment.todo"] = { fg = C.base, bg = C.flamingo },
-		["@comment.note"] = { fg = C.base, bg = C.rosewater },
+		["@comment.error"] = { fg = C.base, bg = C.error },
+		["@comment.warning"] = { fg = C.base, bg = C.warning },
+		["@comment.hint"] = { fg = C.base, bg = C.info },
+		["@comment.todo"] = { fg = C.base, bg = C.todo },
+		["@comment.note"] = { fg = C.base, bg = C.trace },
 
 		-- Markup
 		["@markup"] = { fg = C.text }, -- For strings considerated text in a markup language.
-		["@markup.strong"] = { fg = C.maroon, style = { "bold" } }, -- bold
-		["@markup.italic"] = { fg = C.maroon, style = { "italic" } }, -- italic
+		["@markup.strong"] = { fg = C.keyword, style = { "bold" } }, -- bold
+		["@markup.italic"] = { fg = C.keyword, style = { "italic" } }, -- italic
 		["@markup.strikethrough"] = { fg = C.text, style = { "strikethrough" } }, -- strikethrough text
 		["@markup.underline"] = { link = "Underlined" }, -- underlined text
 
-		["@markup.heading"] = { fg = C.blue, style = { "bold" } }, -- titles like: # Example
+		["@markup.heading"] = { fg = C.accent, style = { "bold" } }, -- titles like: # Example
 
-		["@markup.math"] = { fg = C.blue }, -- math environments (e.g. `$ ... $` in LaTeX)
-		["@markup.quote"] = { fg = C.maroon, style = { "bold" } }, -- block quotes
-		["@markup.environment"] = { fg = C.pink }, -- text environments of markup languages
-		["@markup.environment.name"] = { fg = C.blue }, -- text indicating the type of an environment
+		["@markup.math"] = { fg = C.info }, -- math environments (e.g. `$ ... $` in LaTeX)
+		["@markup.quote"] = { fg = C.keyword, style = { "bold" } }, -- block quotes
+		["@markup.environment"] = { fg = C.special }, -- text environments of markup languages
+		["@markup.environment.name"] = { fg = C.info }, -- text indicating the type of an environment
 
 		["@markup.link"] = { link = "Tag" }, -- text references, footnotes, citations, etc.
 		["@markup.link.label"] = { link = "Label" }, -- link, reference descriptions
-		["@markup.link.url"] = { fg = C.rosewater, style = { "italic", "underline" } }, -- urls, links and emails
+		["@markup.link.url"] = { fg = C.url, style = { "italic", "underline" } }, -- urls, links and emails
 
-		["@markup.raw"] = { fg = C.teal }, -- used for inline code in markdown and for doc in python (""")
+		["@markup.raw"] = { fg = C.doc_string }, -- used for inline code in markdown and for doc in python (""")
 
 		["@markup.list"] = { link = "Special" },
-		["@markup.list.checked"] = { fg = C.green }, -- todo notes
+		["@markup.list.checked"] = { fg = C.success }, -- todo notes
 		["@markup.list.unchecked"] = { fg = C.overlay1 }, -- todo notes
 
 		-- Diff
@@ -129,16 +129,16 @@ If you want to stay on nvim 0.7, either disable the integration or pin catppucci
 		["@diff.delta"] = { link = "diffChanged" }, -- deleted text (for diff files)
 
 		-- Tags
-		["@tag"] = { fg = C.mauve }, -- Tags like html tag names.
-		["@tag.attribute"] = { fg = C.teal, style = O.styles.miscs or { "italic" } }, -- Tags like html tag names.
-		["@tag.delimiter"] = { fg = C.sky }, -- Tag delimiter like < > /
+		["@tag"] = { fg = C.tag }, -- Tags like html tag names.
+		["@tag.attribute"] = { fg = C.tag_attribute, style = O.styles.miscs or { "italic" } }, -- Tags like html tag names.
+		["@tag.delimiter"] = { fg = C.tag_delim }, -- Tag delimiter like < > /
 
 		-- Misc
 		["@error"] = { link = "Error" },
 
 		-- Language specific:
 		-- bash
-		["@function.builtin.bash"] = { fg = C.red, style = O.styles.miscs or { "italic" } },
+		["@function.builtin.bash"] = { fg = C.error, style = O.styles.miscs or { "italic" } },
 
 		-- markdown
 		["@markup.heading.1.markdown"] = { link = "rainbow1" },
@@ -149,57 +149,57 @@ If you want to stay on nvim 0.7, either disable the integration or pin catppucci
 		["@markup.heading.6.markdown"] = { link = "rainbow6" },
 
 		-- java
-		["@constant.java"] = { fg = C.teal },
+		["@constant.java"] = { fg = C.java_constant },
 
 		-- css
-		["@property.css"] = { fg = C.lavender },
-		["@property.id.css"] = { fg = C.blue },
-		["@property.class.css"] = { fg = C.yellow },
-		["@type.css"] = { fg = C.lavender },
-		["@type.tag.css"] = { fg = C.mauve },
-		["@string.plain.css"] = { fg = C.peach },
-		["@number.css"] = { fg = C.peach },
+		["@property.css"] = { fg = C.property },
+		["@property.id.css"] = { fg = C.css_id },
+		["@property.class.css"] = { fg = C.css_class },
+		["@type.css"] = { fg = C.css_type },
+		["@type.tag.css"] = { fg = C.css_tag },
+		["@string.plain.css"] = { fg = C.css_value },
+		["@number.css"] = { fg = C.number },
 
 		-- toml
-		["@property.toml"] = { fg = C.blue }, -- Differentiates between string and properties
+		["@property.toml"] = { fg = C.func }, -- Differentiates between string and properties
 
 		-- json
-		["@label.json"] = { fg = C.blue }, -- For labels: label: in C and :label: in Lua.
+		["@label.json"] = { fg = C.func }, -- For labels: label: in C and :label: in Lua.
 
 		-- lua
-		["@constructor.lua"] = { fg = C.flamingo }, -- For constructor calls and definitions: = { } in Lua.
+		["@constructor.lua"] = { fg = C.constructor }, -- flamingo -- For constructor calls and definitions: = { } in Lua.
 
 		-- typescript
-		["@property.typescript"] = { fg = C.lavender, style = O.styles.properties or {} },
-		["@constructor.typescript"] = { fg = C.lavender },
+		["@property.typescript"] = { fg = C.property, style = O.styles.properties or {} },
+		["@constructor.typescript"] = { fg = C.constructor },
 
 		-- TSX (Typescript React)
-		["@constructor.tsx"] = { fg = C.lavender },
-		["@tag.attribute.tsx"] = { fg = C.teal, style = O.styles.miscs or { "italic" } },
+		["@constructor.tsx"] = { fg = C.constructor },
+		["@tag.attribute.tsx"] = { fg = C.tag_attribute, style = O.styles.miscs or { "italic" } },
 
 		-- yaml
-		["@variable.member.yaml"] = { fg = C.blue }, -- For fields.
+		["@variable.member.yaml"] = { fg = C.func }, -- For fields.
 
 		-- Ruby
-		["@string.special.symbol.ruby"] = { fg = C.flamingo },
+		["@string.special.symbol.ruby"] = { fg = C.identifier },
 
 		-- PHP
 		["@function.method.php"] = { link = "Function" },
 		["@function.method.call.php"] = { link = "Function" },
 
 		-- C/CPP
-		["@type.builtin.c"] = { fg = C.yellow, style = {} },
-		["@property.cpp"] = { fg = C.text },
-		["@type.builtin.cpp"] = { fg = C.yellow, style = {} },
+		["@type.builtin.c"] = { fg = C.type, style = {} },
+		["@property.cpp"] = { fg = C.property },
+		["@type.builtin.cpp"] = { fg = C.builtin_type, style = {} },
 
 		-- gitcommit
-		["@comment.warning.gitcommit"] = { fg = C.yellow },
+		["@comment.warning.gitcommit"] = { fg = C.warning },
 
 		-- gitignore
 		["@string.special.path.gitignore"] = { fg = C.text },
 
 		-- Misc
-		gitcommitSummary = { fg = C.rosewater, style = O.styles.miscs or { "italic" } },
+		gitcommitSummary = { fg = C.trace, style = O.styles.miscs or { "italic" } },
 		zshKSHFunction = { link = "Function" },
 	}
 

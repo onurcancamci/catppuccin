@@ -3,11 +3,11 @@ local M = {}
 function M.get()
 	return {
 		NeogitBranch = {
-			fg = C.peach,
+			fg = C.trace,
 			style = { "bold" },
 		},
 		NeogitRemote = {
-			fg = C.green,
+			fg = C.success,
 			style = { "bold" },
 		},
 		NeogitUnmergedInto = {
@@ -26,108 +26,108 @@ function M.get()
 			link = "Comment",
 		},
 		NeogitHunkHeader = {
-			bg = U.darken(C.blue, 0.095, C.base),
-			fg = U.darken(C.blue, 0.5, C.base),
+			bg = U.darken(C.info, 0.095, C.base),
+			fg = U.darken(C.info, 0.5, C.base),
 		},
 		NeogitHunkHeaderHighlight = {
-			bg = U.darken(C.blue, 0.215, C.base),
-			fg = C.blue,
+			bg = U.darken(C.info, 0.215, C.base),
+			fg = C.info,
 		},
 		NeogitDiffContextHighlight = {
 			bg = C.surface0,
 		},
 		NeogitDiffDeleteHighlight = {
-			bg = U.darken(C.red, 0.345, C.base),
-			fg = U.lighten(C.red, 0.850, C.text),
+			bg = U.darken(C.error, 0.345, C.base),
+			fg = U.lighten(C.error, 0.850, C.text),
 		},
 		NeogitDiffAddHighlight = {
-			bg = U.darken(C.green, 0.345, C.base),
-			fg = U.lighten(C.green, 0.850, C.text),
+			bg = U.darken(C.success, 0.345, C.base),
+			fg = U.lighten(C.success, 0.850, C.text),
 		},
 		NeogitDiffDelete = {
-			bg = U.darken(C.red, 0.095, C.base),
-			fg = U.darken(C.red, 0.800, C.base),
+			bg = U.darken(C.error, 0.095, C.base),
+			fg = U.darken(C.error, 0.800, C.base),
 		},
 		NeogitDiffAdd = {
-			bg = U.darken(C.green, 0.095, C.base),
-			fg = U.darken(C.green, 0.800, C.base),
+			bg = U.darken(C.success, 0.095, C.base),
+			fg = U.darken(C.success, 0.800, C.base),
 		},
 		NeogitCommitViewHeader = {
-			bg = U.darken(C.blue, 0.300, C.base),
-			fg = U.lighten(C.blue, 0.800, C.text),
+			bg = U.darken(C.info, 0.300, C.base),
+			fg = U.lighten(C.info, 0.800, C.text),
 		},
 		NeogitChangeModified = {
-			fg = C.blue,
+			fg = C.info,
 			style = { "bold" },
 		},
 		NeogitChangeDeleted = {
-			fg = C.red,
+			fg = C.error,
 			style = { "bold" },
 		},
 		NeogitChangeAdded = {
-			fg = C.green,
+			fg = C.success,
 			style = { "bold" },
 		},
 		NeogitChangeRenamed = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitChangeUpdated = {
-			fg = C.peach,
+			fg = C.updated,
 			style = { "bold" },
 		},
 		NeogitChangeCopied = {
-			fg = C.pink,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitChangeBothModified = {
-			fg = C.yellow,
+			fg = C.warning,
 			style = { "bold" },
 		},
 		NeogitChangeNewFile = {
-			fg = C.green,
+			fg = C.success,
 			style = { "bold" },
 		},
 		NeogitUntrackedfiles = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitUnstagedchanges = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitUnmergedchanges = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitUnpulledchanges = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitRecentcommits = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitStagedchanges = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitStashes = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitRebasing = {
-			fg = C.mauve,
+			fg = C.unknown,
 			style = { "bold" },
 		},
 		NeogitNotificationInfo = {
-			fg = C.blue,
+			fg = C.info,
 		},
 		NeogitNotificationWarning = {
-			fg = C.yellow,
+			fg = C.warning,
 		},
 		NeogitNotificationError = {
-			fg = C.red,
+			fg = C.error,
 		},
 		NeogitGraphRed = {
 			fg = C.red,
@@ -142,19 +142,19 @@ function M.get()
 			fg = C.green,
 		},
 		NeogitGraphCyan = {
-			fg = C.blue,
+			fg = C.cyan,
 		},
 		NeogitGraphBlue = {
 			fg = C.blue,
 		},
 		NeogitGraphPurple = {
-			fg = C.lavender,
+			fg = C.purple,
 		},
 		NeogitGraphGray = {
 			fg = C.subtext1,
 		},
 		NeogitGraphOrange = {
-			fg = C.peach,
+			fg = C.orange,
 		},
 		NeogitGraphBoldRed = {
 			fg = C.red,
@@ -173,15 +173,15 @@ function M.get()
 			style = { "bold" },
 		},
 		NeogitGraphBoldCyan = {
-			fg = C.blue,
+			fg = C.cyan,
 			style = { "bold" },
 		},
 		NeogitGraphBoldBlue = {
-			fg = C.blue,
+			fg = C.cyan,
 			style = { "bold" },
 		},
 		NeogitGraphBoldPurple = {
-			fg = C.lavender,
+			fg = C.purple,
 			style = { "bold" },
 		},
 		NeogitGraphBoldGray = {
@@ -195,33 +195,33 @@ function M.get()
 			style = { "bold" },
 		},
 		NeogitPopupSwitchKey = {
-			fg = C.lavender,
+			fg = C.builtin_func,
 		},
 		NeogitPopupOptionKey = {
-			fg = C.lavender,
+			fg = C.builtin_func,
 		},
 		NeogitPopupConfigKey = {
-			fg = C.lavender,
+			fg = C.builtin_func,
 		},
 		NeogitPopupActionKey = {
-			fg = C.lavender,
+			fg = C.builtin_func,
 		},
 		NeogitFilePath = {
-			fg = C.blue,
+			fg = C.files,
 			style = { "italic" },
 		},
 		NeogitDiffHeader = {
 			bg = C.base,
-			fg = C.blue,
+			fg = C.info,
 			style = { "bold" },
 		},
 		NeogitDiffHeaderHighlight = {
 			bg = C.base,
-			fg = C.peach,
+			fg = C.updated,
 			style = { "bold" },
 		},
 		NeogitUnpushedTo = {
-			fg = C.lavender,
+			fg = C.info,
 			style = { "bold" },
 		},
 		NeogitFold = {
@@ -229,14 +229,14 @@ function M.get()
 			bg = C.none,
 		},
 		NeogitSectionHeader = {
-			fg = C.mauve,
+			fg = C.accent2,
 			style = { "bold" },
 		},
 		NeogitTagName = {
-			fg = C.yellow,
+			fg = C.warning,
 		},
 		NeogitTagDistance = {
-			fg = C.blue,
+			fg = C.info,
 		},
 		NeogitWinSeparator = {
 			link = "WinSeparator",
